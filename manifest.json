@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "Markdown Reader",
+  "version": "2.0.0",
+  "description": "Renders Markdown files in the browser with TOC, math, diagrams, themes and more.",
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Markdown Reader Settings"
+  },
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "commands": {
+    "toggle-sidebar": {
+      "suggested_key": { "default": "Alt+Shift+B" },
+      "description": "Toggle sidebar"
+    },
+    "toggle-theme": {
+      "suggested_key": { "default": "Alt+Shift+T" },
+      "description": "Cycle theme (light / dark / auto)"
+    },
+    "toggle-hotreload": {
+      "suggested_key": { "default": "Alt+Shift+R" },
+      "description": "Toggle hot reload"
+    },
+    "toggle-centered": {
+      "suggested_key": { "default": "Alt+Shift+C" },
+      "description": "Toggle centered layout"
+    }
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content.js"],
+      "run_at": "document_end",
+      "all_frames": false
+    }
+  ],
+
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs",
+    "scripting"
+  ],
+
+  "host_permissions": [
+    "<all_urls>"
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": ["lib/*", "src/style.css"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
