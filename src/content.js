@@ -2,6 +2,7 @@
   "use strict";
 
   const DEFAULTS = {
+    enabled:    true,
     pageTheme:  "auto",
     centered:   true,
     hiddenSide: false,
@@ -435,6 +436,7 @@
     if (msg.action === "libsReady") {
       setupMarked();
       loadSettings(() => {
+        if (!settings.enabled) return;
         const rawText = getRawText();
         if (!rawText || !rawText.trim()) return;
         render(rawText, settings);
@@ -448,6 +450,10 @@
     settings[key] = value;
 
     switch (key) {
+      case "enabled":
+        // Reload to either restore the plain-text view (off) or re-render (on).
+        window.location.reload();
+        break;
       case "pageTheme":
         applyTheme(value);
         if (settings.mermaid) renderMermaid(document.querySelector(".md-article"), value);

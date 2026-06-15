@@ -1,6 +1,7 @@
 "use strict";
 
 const DEFAULTS = {
+  enabled:    true,
   pageTheme:  "auto",
   centered:   true,
   hiddenSide: false,

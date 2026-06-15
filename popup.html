@@ -19,7 +19,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 12px 14px 10px;
+      padding: 12px 14px;
       border-bottom: 1px solid #d0d7de;
     }
 
@@ -29,7 +29,42 @@
       font-size: 14px;
       font-weight: 600;
       color: #24292f;
+      flex: 1;
     }
+
+    .enable-toggle {
+      position: relative;
+      width: 38px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .enable-toggle input { opacity: 0; width: 0; height: 0; }
+
+    .enable-track {
+      position: absolute;
+      inset: 0;
+      background: #d0d7de;
+      border-radius: 22px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .enable-track::after {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: 3px;
+      width: 16px;
+      height: 16px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+    }
+
+    .enable-toggle input:checked + .enable-track { background: #2da44e; }
+    .enable-toggle input:checked + .enable-track::after { transform: translateX(16px); }
 
     .section {
       padding: 10px 14px;
@@ -139,6 +174,11 @@
 
     .shortcut { font-family: monospace; }
 
+    body.disabled .section:not(.section-enable) {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
     /* Dark mode for popup itself */
     @media (prefers-color-scheme: dark) {
       body { background: #0d1117; color: #e6edf3; }
@@ -149,6 +189,7 @@
       .theme-btn:hover { background: #1c2128; }
       .theme-btn.active { background: #1f6feb; border-color: #1f6feb; color: #fff; }
       .toggle-track { background: #30363d; }
+      .enable-track { background: #30363d; }
     }
   </style>
 </head>
@@ -162,6 +203,10 @@
       <polyline points="10 9 9 9 8 9"/>
     </svg>
     <h1>Markdown Reader</h1>
+    <label class="enable-toggle" title="Enable / disable extension">
+      <input type="checkbox" id="toggle-enabled" />
+      <span class="enable-track"></span>
+    </label>
   </div>
 
   <div class="section">

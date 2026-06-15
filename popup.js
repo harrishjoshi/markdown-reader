@@ -11,6 +11,16 @@ const TOGGLE_MAP = {
 chrome.runtime.sendMessage({ action: "getSettings" }, (settings) => {
   if (!settings) return;
 
+  // Enable / disable toggle
+  const enableEl = document.getElementById("toggle-enabled");
+  enableEl.checked = !!settings.enabled;
+  setBodyDisabled(!settings.enabled);
+  enableEl.addEventListener("change", () => {
+    setSetting("enabled", enableEl.checked);
+    setBodyDisabled(!enableEl.checked);
+  });
+
+  // Theme buttons
   document.querySelectorAll(".theme-btn").forEach((btn) => {
     if (btn.dataset.theme === settings.pageTheme) btn.classList.add("active");
     btn.addEventListener("click", () => {
@@ -20,6 +30,7 @@ chrome.runtime.sendMessage({ action: "getSettings" }, (settings) => {
     });
   });
 
+  // All other toggles
   for (const [key, id] of Object.entries(TOGGLE_MAP)) {
     const el = document.getElementById(id);
     if (!el) continue;
@@ -27,6 +38,10 @@ chrome.runtime.sendMessage({ action: "getSettings" }, (settings) => {
     el.addEventListener("change", () => setSetting(key, el.checked));
   }
 });
+
+function setBodyDisabled(disabled) {
+  document.body.classList.toggle("disabled", disabled);
+}
 
 function setSetting(key, value) {
   chrome.runtime.sendMessage({ action: "setSetting", key, value });
