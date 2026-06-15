@@ -11,9 +11,11 @@
   };
 
   function isMarkdown() {
+    const ct = document.contentType || "";
+    // HTML pages are never raw markdown — covers GitHub blob pages, wikis, etc.
+    if (ct === "text/html") return false;
     const path = window.location.pathname.toLowerCase().split("?")[0];
     if (/\.(md|mkd|mdx|markdown)$/.test(path)) return true;
-    const ct = document.contentType || "";
     return ct === "text/markdown" || ct === "text/x-markdown";
   }
 
