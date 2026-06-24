@@ -36,3 +36,7 @@ No build step required — plain JS, load as-is.
 ## License
 
 MIT
+
+## Acknowledgments
+
+See [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md) for copyright notices of bundled libraries.
