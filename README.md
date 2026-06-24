@@ -25,7 +25,7 @@ A browser extension that renders Markdown files (`.md`, `.mkd`, `.mdx`, `.markdo
 3. Click **Load unpacked** → select this folder
 4. For local files: click **Details** → **Allow access to file URLs**
 
-**Firefox**
+**Firefox (≥ 113)**
 1. Go to `about:debugging#/runtime/this-firefox`
 2. Click **Load Temporary Add-on** → select `manifest.json`
 
